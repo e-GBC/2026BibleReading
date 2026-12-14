@@ -3,14 +3,31 @@
 
 <head>
     <meta charset="UTF-8">
+    <script>
+    (function () {
+      var NEW_URL = "https://egbc-app.vercel.app/bible";
+      var LIFF_URL = "https://liff.line.me/2011613179-9psdudWJ";
+      var START = Date.UTC(2026, 11, 31, 16, 0, 0); // = 2027-01-01 00:00 台北時間
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get("stay") === "2026") { sessionStorage.setItem("stay2026", "1"); }
+        if (sessionStorage.getItem("stay2026") === "1") return;
+        var now = q.get("test2027") === "1" ? START : Date.now();
+        if (now < START) return;
+        var inLine = /\bLine\//i.test(navigator.userAgent);
+        window.__redirecting2027 = true;
+        location.replace(inLine ? LIFF_URL : NEW_URL);
+      } catch (e) {}
+    })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026 讀經計畫 | 懷恩堂數位事工</title>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="2026讀經">
     <meta name="mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="css/style.css?v=1.1.30">
-    <link id="theme-link" rel="stylesheet" href="css/theme-light.css?v=1.1.30">
+    <link rel="stylesheet" href="css/style.css?v=1.1.31">
+    <link id="theme-link" rel="stylesheet" href="css/theme-light.css?v=1.1.31">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2196F3">
     <link rel="icon" type="image/png" href="icons/icon-192x192.png">
@@ -18,9 +35,9 @@
 
     <script src="../data/bible.js"></script>
     <script src="../data/bible_en.js"></script>
-    <script src="js/i18n.js?v=1.1.30"></script>
-    <script src="js/app.js?v=1.1.30" defer></script>
-    <script src="js/pwa-handler.js?v=1.1.30" defer></script>
+    <script src="js/i18n.js?v=1.1.31"></script>
+    <script src="js/app.js?v=1.1.31" defer></script>
+    <script src="js/pwa-handler.js?v=1.1.31" defer></script>
 
     <script>
         if ('serviceWorker' in navigator) {

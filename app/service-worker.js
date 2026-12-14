@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-reading-v1.1.30';
+const CACHE_NAME = 'bible-reading-v1.1.31';
 const ASSETS = [
     './',
     './index.html',
